@@ -2,9 +2,9 @@
 Contributors: free.php
 Tags: coming soon, maintenance mode, landing page
 Requires at least: 4.6
-Tested up to: 6.4.3
+Tested up to: 6.9
 Requires PHP: 5.6
-Stable tag: 1.0.1
+Stable tag: 1.0.2
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -44,10 +44,16 @@ No, logged-in users with the `edit_themes` capability (typically administrators 
 
 == Changelog ==
 
+= 1.0.2 =
+* Tested with WordPress 6.9.
+
 = 1.0.0 =
 * Initial release.
 
 == Upgrade Notice ==
+
+= 1.0.2 =
+* Compatibility check with latest WordPress versions.
 
 = 1.0.0 =
 * Initial release.

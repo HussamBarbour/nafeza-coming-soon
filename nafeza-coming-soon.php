@@ -2,7 +2,7 @@
 /*
 Plugin Name: Nafeza Coming Soon
 Description: Simple Plugin For Create Coming Soon Or Maintenance mode page
-Version: 1.0.1
+Version: 1.0.2
 Author: Hussam Barbour
 Text Domain: nafeza-coming-soon
 License: GPL-2.0-or-later

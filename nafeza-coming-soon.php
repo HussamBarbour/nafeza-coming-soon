@@ -2,7 +2,7 @@
 /*
 Plugin Name: Nafeza Coming Soon
 Description: Simple Plugin For Create Coming Soon Or Maintenance mode page
-Version: 1.0.2
+Version: 1.0.3
 Author: Hussam Barbour
 Text Domain: nafeza-coming-soon
 License: GPL-2.0-or-later
@@ -17,7 +17,7 @@ function nafeza_coming_soon_load_textdomain() {
 
 add_action('template_redirect', 'nafeza_coming_soon_display');
 function nafeza_coming_soon_display() {
-    if (get_option('nafeza_coming_soon_active') && !current_user_can('edit_themes')) {
+    if (get_option('nafeza_coming_soon_active') && !current_user_can('edit_pages')) {
         $page_id = get_option('nafeza_coming_soon_page_id');
         if ($page_id) {
             $page_url = get_permalink($page_id);
@@ -29,7 +29,7 @@ function nafeza_coming_soon_display() {
             }
         } else {
             $message = get_option('nafeza_coming_soon_message', esc_html__('Our website is currently undergoing scheduled maintenance. Please check back soon!', 'nafeza-coming-soon'));
-            wp_die($message, esc_html__('Coming Soon', 'nafeza-coming-soon'));
+            wp_die(wp_kses_post($message), esc_html__('Coming Soon', 'nafeza-coming-soon'), array('response' => 503));
         }
     }
 }
@@ -66,9 +66,9 @@ function nafeza_coming_soon_settings_content() {
 
 add_action('admin_init', 'nafeza_coming_soon_register_settings');
 function nafeza_coming_soon_register_settings() {
-    register_setting('nafeza_coming_soon_group', 'nafeza_coming_soon_active');
-    register_setting('nafeza_coming_soon_group', 'nafeza_coming_soon_message');
-    register_setting('nafeza_coming_soon_group', 'nafeza_coming_soon_page_id');
+    register_setting('nafeza_coming_soon_group', 'nafeza_coming_soon_active', 'absint');
+    register_setting('nafeza_coming_soon_group', 'nafeza_coming_soon_message', 'wp_kses_post');
+    register_setting('nafeza_coming_soon_group', 'nafeza_coming_soon_page_id', 'absint');
 
     add_settings_section('nafeza_coming_soon_main', esc_html__('Main Settings', 'nafeza-coming-soon'), null, 'nafeza-coming-soon');
 

@@ -2,9 +2,9 @@
 Contributors: free.php
 Tags: coming soon, maintenance mode, landing page
 Requires at least: 4.6
-Tested up to: 6.9
+Tested up to: 7.2
 Requires PHP: 5.6
-Stable tag: 1.0.2
+Stable tag: 1.0.3
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -35,7 +35,7 @@ Yes, you can either use a custom message or set a specific page as your Coming S
 
 = Will it block access to my WordPress dashboard? =
 
-No, logged-in users with the `edit_themes` capability (typically administrators and editors) will still have access to the dashboard and frontend.
+No, logged-in users with the `edit_pages` capability (typically administrators and editors) will still have access to the dashboard and frontend.
 
 == Screenshots ==
 
@@ -44,6 +44,12 @@ No, logged-in users with the `edit_themes` capability (typically administrators 
 
 == Changelog ==
 
+= 1.0.3 =
+* Tested with WordPress 7.2.
+* Fix: editors, and administrators on sites with file editing disabled, are no longer blocked.
+* Fix: the maintenance message page now returns HTTP 503 instead of 500.
+* Security: sanitize the Coming Soon message and other settings.
+
 = 1.0.2 =
 * Tested with WordPress 6.9.
 
@@ -51,6 +57,9 @@ No, logged-in users with the `edit_themes` capability (typically administrators 
 * Initial release.
 
 == Upgrade Notice ==
+
+= 1.0.3 =
+* WordPress 7.2 compatibility, access and security fixes.
 
 = 1.0.2 =
 * Compatibility check with latest WordPress versions.
